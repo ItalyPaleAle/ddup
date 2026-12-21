@@ -707,7 +707,7 @@ func TestHealthChecker_RunOnInterval(t *testing.T) {
 	t.Cleanup(func() {
 		// Stop Run before restoring the shared config
 		cancel()
-		<-runDone
+		<-runDone //nolint:errcheck
 		cfg.Interval = prev
 	})
 
